@@ -13,7 +13,7 @@ Schedule::command('model:prune', [
     '--model' => [MonitoredScheduledTaskLogItem::class],
 ])->dailyAt('07:10');
 
-// Schedule::command('cloudflare:reload')->dailyAt('09:00');
+Schedule::command('cloudflare:reload')->dailyAt('09:00');
 
 /** Others */
 Schedule::command(DispatchQueueCheckJobsCommand::class)->everyMinute();
