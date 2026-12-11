@@ -3,15 +3,27 @@
 declare(strict_types=1);
 
 use App\Models\User;
+use Inertia\Testing\AssertableInertia as Assert;
 
-test('profile page is displayed', function () {
-    $user = User::factory()->create();
+test('profile page is displayed with only the name and email of the user', function () {
+    $user = User::factory()->create([
+        'name' => 'Test User',
+        'email' => 'test@example.com',
+    ]);
 
     $response = $this
         ->actingAs($user)
         ->get(route('profile.edit'));
 
-    $response->assertOk();
+    $response
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('settings/Profile')
+            ->where('user', [
+                'name' => 'Test User',
+                'email' => 'test@example.com',
+            ]),
+        );
 });
 
 test('profile information can be updated', function () {
