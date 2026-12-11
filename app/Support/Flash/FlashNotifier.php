@@ -22,7 +22,7 @@ class FlashNotifier
     {
         Inertia::flash('toast', [
             'message' => $message,
-            'type' => $level->value,
+            'level' => $level->value,
         ]);
     }
 }
