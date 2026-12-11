@@ -46,11 +46,11 @@
         "lightningcss-linux-x64-gnu": "^1.29.1",
         "lightningcss-win32-x64-msvc": "^1.29.1"
     },
+    "overrides": {
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+    },
     "engines": {
         "node": ">=24.15.0",
         "npm": ">=11.13.0"
-    },
-    "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
     }
 }
