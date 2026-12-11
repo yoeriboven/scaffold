@@ -11,9 +11,8 @@
     "require": {
         "php": "^8.6",
         "inertiajs/inertia-laravel": "^3.0",
-        "laravel/chisel": "^0.1.0",
         "laravel/fortify": "^1.45.0",
-        "laravel/framework": "^13.17",
+        "laravel/framework": "^13.46",
         "laravel/tinker": "^3.0",
         "laravel/wayfinder": "^0.1.14"
     },
@@ -35,7 +34,10 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
-        }
+        },
+        "files": [
+            "app/helpers.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
@@ -94,6 +96,10 @@
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ],
+        "stripe-listen": [
+            "Composer\\Config::disableProcessTimeout",
+            "stripe listen --load-from-webhooks-api --forward-to https://scaffold.test/"
         ]
     },
     "extra": {
