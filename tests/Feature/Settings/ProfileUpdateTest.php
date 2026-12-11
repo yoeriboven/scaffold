@@ -2,17 +2,28 @@
 
 declare(strict_types=1);
 
-use App\Http\Controllers\Settings\ProfileController;
 use App\Models\User;
+use Inertia\Testing\AssertableInertia as Assert;
 
-test('profile page is displayed', function () {
-    $user = User::factory()->create();
+test('profile page is displayed with only the name and email of the user', function () {
+    $user = User::factory()->create([
+        'name' => 'Test User',
+        'email' => 'test@example.com',
+    ]);
 
     $response = $this
         ->actingAs($user)
-        ->get(action([ProfileController::class, 'edit']));
+        ->get(route('profile.edit'));
 
-    $response->assertOk();
+    $response
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('settings/Profile')
+            ->where('user', [
+                'name' => 'Test User',
+                'email' => 'test@example.com',
+            ]),
+        );
 });
 
 test('profile information can be updated', function () {
@@ -20,14 +31,14 @@ test('profile information can be updated', function () {
 
     $response = $this
         ->actingAs($user)
-        ->patch(action([ProfileController::class, 'update']), [
+        ->patch(route('profile.update'), [
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
 
     $response
         ->assertSessionHasNoErrors()
-        ->assertRedirectToAction([ProfileController::class, 'edit']);
+        ->assertRedirect(route('profile.edit'));
 
     $user->refresh();
 
@@ -41,7 +52,7 @@ test('email is stored in lowercase so the user can still log in', function () {
 
     $this
         ->actingAs($user)
-        ->patch(action([ProfileController::class, 'update']), [
+        ->patch(route('profile.update'), [
             'name' => 'Test User',
             'email' => 'Test@Example.com',
         ])
@@ -64,15 +75,17 @@ test('email must be unique regardless of case', function () {
 
     $user = User::factory()->create();
 
-    $this
+    $response = $this
         ->actingAs($user)
-        ->from(action([ProfileController::class, 'edit']))
-        ->patch(action([ProfileController::class, 'update']), [
+        ->from(route('profile.edit'))
+        ->patch(route('profile.update'), [
             'name' => 'Test User',
             'email' => 'Taken@Example.com',
-        ])
+        ]);
+
+    $response
         ->assertSessionHasErrors('email')
-        ->assertRedirectToAction([ProfileController::class, 'edit']);
+        ->assertRedirect(route('profile.edit'));
 });
 
 test('email verification status is unchanged when the email address is unchanged', function () {
@@ -80,14 +93,14 @@ test('email verification status is unchanged when the email address is unchanged
 
     $response = $this
         ->actingAs($user)
-        ->patch(action([ProfileController::class, 'update']), [
+        ->patch(route('profile.update'), [
             'name' => 'Test User',
             'email' => $user->email,
         ]);
 
     $response
         ->assertSessionHasNoErrors()
-        ->assertRedirectToAction([ProfileController::class, 'edit']);
+        ->assertRedirect(route('profile.edit'));
 
     expect($user->refresh()->email_verified_at)->not->toBeNull();
 });
@@ -103,7 +116,7 @@ test('user can delete their account', function () {
 
     $response
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('front.home'));
+        ->assertRedirect(route('home'));
 
     $this->assertGuest();
     expect($user->fresh())->toBeNull();
@@ -114,14 +127,14 @@ test('correct password must be provided to delete account', function () {
 
     $response = $this
         ->actingAs($user)
-        ->from(action([ProfileController::class, 'edit']))
-        ->delete(action([ProfileController::class, 'destroy']), [
+        ->from(route('profile.edit'))
+        ->delete(route('profile.destroy'), [
             'password' => 'wrong-password',
         ]);
 
     $response
         ->assertSessionHasErrors('password')
-        ->assertRedirectToAction([ProfileController::class, 'edit']);
+        ->assertRedirect(route('profile.edit'));
 
     expect($user->fresh())->not->toBeNull();
 });

@@ -75,7 +75,7 @@ return [
     |
     */
 
-    'home' => '/app',
+    'home' => '/dashboard',
 
     /*
     |--------------------------------------------------------------------------
@@ -148,10 +148,10 @@ return [
     'features' => [
         Features::registration(),
         Features::resetPasswords(),
-        Features::emailVerification(),
+        // Features::emailVerification(),
         Features::twoFactorAuthentication([
             'confirm' => true,
-            'confirmPassword' => false,
+            'confirmPassword' => true,
             // 'window' => 0
         ]),
     ],

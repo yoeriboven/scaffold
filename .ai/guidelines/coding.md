@@ -14,6 +14,7 @@ Always check if the key already exists to avoid duplicates.
 - Don't use `$fillable` on the models. We are unguarded by default.
 - If a migration was added, run `php artisan migrate`.
 - To redirect on the php side, use actions instead of route name. E.g. `to_action` instead of `to_route`.
+- Don't use `->only([...])` to pick attributes off a model (e.g. for Inertia props). Write the array out explicitly: `['name' => $user->name, 'email' => $user->email]`.
 
 ## Architecture
 - On external requests where others can see the ids of models (i.e. urls, external services, etc) always use the `public_id` instead of the `id`. `id` is for internal use only.
@@ -44,15 +45,7 @@ Always check if the key already exists to avoid duplicates.
 ### Jobs
 - Always set a timeout. If the job calls an external endpoint, also set a timeout on the http client. This number should be smaller than the timeout on the job. Make sure the `timeout` in `config/horizon.php` is greater than the timeout on the job. Make sure the redis retry_after in `config/queue.php` is larger than the value in the horizon config.
 
-### Routes
-- Route model bindings should be declared in RouteServiceProvider.
-
-## Billing
-- If a user subscribes to a product, create a new subscription and redirect them to checkout. If a user already has a subscription, add the new product to the current subscription.
-
 ## Tests
-- There is no need to write php tests
-- There is no need to run php tests
 
 ## Misc
 - When adding new env variables to config files, also add them to .env and .env.example with an empty value

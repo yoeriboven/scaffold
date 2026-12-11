@@ -2,9 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Support\Flash\FlashLevel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
 /*
@@ -21,17 +19,6 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
     ->in('Feature');
-
-pest()->extend(TestCase::class)
-    ->use(RefreshDatabase::class)
-    ->in('Integration');
-
-pest()->extend(TestCase::class)
-    ->use(RefreshDatabase::class)
-    ->in('Browser');
-
-pest()->extend(TestCase::class)
-    ->in('ArchitectureTest.php');
 
 pest()->extend(TestCase::class)
     ->in('InfrastructureTest.php');
@@ -66,10 +53,3 @@ function something()
 {
     // ..
 }
-
-TestResponse::macro('assertToast', function (string $message, FlashLevel $level = FlashLevel::SUCCESS) {
-    return $this->assertInertiaFlash('toast', [
-        'message' => $message,
-        'level' => $level->value,
-    ]);
-});

@@ -2,14 +2,13 @@
 import AppLayout from '@/layouts/app/AppSidebarLayout.vue';
 import type { BreadcrumbItem } from '@/types';
 
-const { breadcrumbs = [], title } = defineProps<{
+const { breadcrumbs = [] } = defineProps<{
     breadcrumbs?: BreadcrumbItem[];
-    title?: string;
 }>();
 </script>
 
 <template>
-    <AppLayout :breadcrumbs="breadcrumbs" :title="title">
+    <AppLayout :breadcrumbs="breadcrumbs">
         <slot />
     </AppLayout>
 </template>

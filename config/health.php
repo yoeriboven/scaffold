@@ -22,6 +22,7 @@ return [
             'keep_history_for_days' => 5,
         ],
 
+        /*
         Spatie\Health\ResultStores\CacheHealthResultStore::class => [
             'store' => 'file',
         ],
@@ -36,7 +37,7 @@ return [
     ],
 
     /*
-     * You can get notified when specific events occur. Out of the box you can use 'mail' and 'slack'.
+     * You can get notified when specific events occur. Out of the box you can use 'mail', 'slack' and 'teams'.
      * For Slack you need to install laravel/slack-notification-channel.
      */
     'notifications' => [
@@ -92,6 +93,15 @@ return [
 
             'icon' => null,
         ],
+
+        'teams' => [
+            /*
+             * The URL of a Microsoft Teams Workflows webhook ("When a Teams
+             * webhook request is received"). The notification is posted as an
+             * Adaptive Card.
+             */
+            'webhook_url' => env('HEALTH_TEAMS_WEBHOOK_URL', ''),
+        ],
     ],
 
     /*
@@ -100,7 +110,7 @@ return [
      * Oh Dear, you can also have access to more advanced notification options.
      */
     'oh_dear_endpoint' => [
-        'enabled' => false,
+        'enabled' => true,
 
         /*
          * When this option is enabled, the checks will run before sending a response.

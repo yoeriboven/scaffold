@@ -28,16 +28,20 @@ class TurnstileRule implements ValidationRule
             return;
         }
 
+        if (app()->isProduction()) {
+            $fail('The CAPTCHA failed. Please try again.');
+        }
+
         foreach ($response->json('error-codes') as $errorCode) {
             $fail(match ($errorCode) {
-                'missing-input-secret' => __('validation.turnstile.missing-input-secret'),
-                'invalid-input-secret' => __('validation.turnstile.invalid-input-secret'),
-                'missing-input-response' => __('validation.turnstile.missing-input-response'),
-                'invalid-input-response' => __('validation.turnstile.invalid-input-response'),
-                'bad-request' => __('validation.turnstile.bad-request'),
-                'timeout-or-duplicate' => __('validation.turnstile.timeout-or-duplicate'),
-                'internal-error' => __('validation.turnstile.internal-error'),
-                default => __('validation.turnstile.unexpected'),
+                'missing-input-secret' => 'The secret parameter was not passed.',
+                'invalid-input-secret' => 'The secret parameter was invalid or did not exist.',
+                'missing-input-response' => 'The response parameter was not passed.',
+                'invalid-input-response' => 'The response parameter is invalid or has expired.',
+                'bad-request' => 'The request was rejected because it was malformed.',
+                'timeout-or-duplicate' => 'The response parameter has already been validated before.',
+                'internal-error' => 'An internal error happened while validating the response.',
+                default => 'An unexpected error occurred.',
             });
         }
     }

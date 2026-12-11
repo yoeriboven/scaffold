@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Settings;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\PasswordUpdateRequest;
 use App\Http\Requests\Settings\TwoFactorAuthenticationRequest;
 use Illuminate\Http\RedirectResponse;
@@ -12,7 +13,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Laravel\Fortify\Features;
 
-class SecurityController
+class SecurityController extends Controller
 {
     /**
      * Show the user's security settings page.
@@ -43,7 +44,7 @@ class SecurityController
             'password' => $request->password,
         ]);
 
-        toast()->success(trans('Password updated.'));
+        toast()->success(__('Password updated.'));
 
         return back();
     }

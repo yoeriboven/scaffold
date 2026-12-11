@@ -19,6 +19,7 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
+            sidebarOpen: boolean;
             [key: string]: unknown;
         };
     }
@@ -44,11 +45,15 @@ interface TurnstileRenderOptions {
     'error-callback'?: () => void;
     theme?: 'light' | 'dark' | 'auto';
     size?: 'normal' | 'compact';
+    appearance?: 'always' | 'execute' | 'interaction-only';
     action?: string;
 }
 
 interface Turnstile {
-    render: (container: string | HTMLElement, options: TurnstileRenderOptions) => string;
+    render: (
+        container: string | HTMLElement,
+        options: TurnstileRenderOptions,
+    ) => string;
     reset: (widgetId?: string) => void;
     remove: (widgetId?: string) => void;
     getResponse: (widgetId?: string) => string | undefined;

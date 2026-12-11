@@ -6,18 +6,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import AuthLayout from '@/layouts/AuthLayout.vue';
 import { login } from '@/routes';
 import { email } from '@/routes/password';
 
 defineOptions({
-    layout: [
-        AuthLayout,
-        {
-            title: 'Forgot password',
-            description: 'Enter your email to receive a password reset link',
-        },
-    ],
+    layout: {
+        title: 'Forgot password',
+        description: 'Enter your email to receive a password reset link',
+    },
 });
 
 defineProps<{
@@ -28,7 +24,10 @@ defineProps<{
 <template>
     <Head title="Forgot password" />
 
-    <div v-if="status" class="mb-4 text-center text-sm font-medium text-green-600">
+    <div
+        v-if="status"
+        class="mb-4 text-center text-sm font-medium text-green-600"
+    >
         {{ status }}
     </div>
 
@@ -36,12 +35,23 @@ defineProps<{
         <Form v-bind="email.form()" v-slot="{ errors, processing }">
             <div class="grid gap-2">
                 <Label for="email">Email address</Label>
-                <Input id="email" type="email" name="email" autocomplete="off" v-focus placeholder="email@example.com" />
+                <Input
+                    id="email"
+                    type="email"
+                    name="email"
+                    autocomplete="off"
+                    v-focus
+                    placeholder="email@example.com"
+                />
                 <InputError :message="errors.email" />
             </div>
 
             <div class="my-6 flex items-center justify-start">
-                <Button class="w-full" :disabled="processing" data-test="email-password-reset-link-button">
+                <Button
+                    class="w-full"
+                    :disabled="processing"
+                    data-test="email-password-reset-link-button"
+                >
                     <Spinner v-if="processing" />
                     Email password reset link
                 </Button>

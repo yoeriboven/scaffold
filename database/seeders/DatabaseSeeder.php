@@ -9,22 +9,16 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    private User $admin;
-
+    /**
+     * Seed the application's database.
+     */
     public function run(): void
     {
-        $this->admin = $this->seedAdmin();
-    }
+        // User::factory(10)->create();
 
-    private function seedAdmin(): User
-    {
-        $admin = User::factory()->create([
-            'name' => 'Yoeri Boven',
-            'email' => 'yoeri@yoeri.me',
+        User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
         ]);
-
-        $admin->currentTeam()->update(['name' => 'Yoeri\'s Team']);
-
-        return $admin;
     }
 }
