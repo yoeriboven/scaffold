@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { initializeTurnstile } from '@/composables/useTurnstile';
 import { login } from '@/routes';
 import { store } from '@/routes/register';
 
@@ -20,6 +21,8 @@ defineOptions({
         description: 'Enter your details below to create your account',
     },
 });
+
+const { turnstileEnabled } = initializeTurnstile();
 </script>
 
 <template>
@@ -87,6 +90,15 @@ defineOptions({
                     :passwordrules="passwordRules"
                 />
                 <InputError :message="errors.password_confirmation" />
+            </div>
+
+            <div v-if="turnstileEnabled">
+                <div id="turnstile-container" class="mt-4"></div>
+
+                <InputError
+                    class="mt-2"
+                    :message="errors['cf-turnstile-response']"
+                />
             </div>
 
             <Button
