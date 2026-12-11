@@ -37,4 +37,8 @@ return [
         ],
     ],
 
+    'turnstile' => [
+        'secret' => env('CLOUDFLARE_TURNSTILE_SECRET_KEY', ''),
+    ],
+
 ];
