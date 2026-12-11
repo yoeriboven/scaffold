@@ -9,6 +9,7 @@ defineOptions({ inheritAttrs: false });
 
 const props = defineProps<{
     class?: HTMLAttributes['class'];
+    autofocus?: boolean;
 }>();
 
 const showPassword = ref(false);
@@ -22,7 +23,7 @@ defineExpose({
 
 <template>
     <div class="relative">
-        <Input ref="inputRef" :type="showPassword ? 'text' : 'password'" :class="cn('pr-10', props.class)" v-bind="$attrs" />
+        <Input v-focus="props.autofocus" ref="inputRef" :type="showPassword ? 'text' : 'password'" :class="cn('pr-10', props.class)" v-bind="$attrs" />
         <button
             type="button"
             @click="showPassword = !showPassword"

@@ -36,7 +36,7 @@ defineProps<{
         <Form v-bind="email.form()" v-slot="{ errors, processing }">
             <div class="grid gap-2">
                 <Label for="email">Email address</Label>
-                <Input id="email" type="email" name="email" autocomplete="off" autofocus placeholder="email@example.com" />
+                <Input id="email" type="email" name="email" autocomplete="off" v-focus placeholder="email@example.com" />
                 <InputError :message="errors.email" />
             </div>
 

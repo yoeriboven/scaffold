@@ -40,7 +40,7 @@ defineProps<{
         <div class="grid gap-6">
             <div class="grid gap-2">
                 <Label for="email">Email address</Label>
-                <Input id="email" type="email" name="email" required autofocus :tabindex="1" autocomplete="email" placeholder="email@example.com" />
+                <Input id="email" type="email" name="email" required v-focus :tabindex="1" autocomplete="email" placeholder="email@example.com" />
                 <InputError :message="errors.email" />
             </div>
 

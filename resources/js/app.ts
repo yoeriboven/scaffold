@@ -11,6 +11,14 @@ void createInertiaApp({
     },
     withApp(app, { ssr }) {
         app.use(i18nVue, ssr);
+
+        app.directive('focus', {
+            mounted: (el: HTMLElement, shouldFocus) => {
+                if (shouldFocus.value !== false) {
+                    el.focus();
+                }
+            },
+        });
     },
 });
 
