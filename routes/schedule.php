@@ -18,4 +18,4 @@ Schedule::command('cloudflare:reload')->dailyAt('09:00');
 /** Others */
 Schedule::command(DispatchQueueCheckJobsCommand::class)->everyMinute();
 
-// Schedule::command('horizon:snapshot')->everyFiveMinutes();
+Schedule::command('horizon:snapshot')->everyFiveMinutes();
