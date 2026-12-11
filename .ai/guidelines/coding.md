@@ -32,6 +32,9 @@ Always check if the key already exists to avoid duplicates.
 - They should also be in the same subfolder. E.g. A controller is in app/Http/Controllers/Studio/IndexRedesignsController.php then the page must be in resources/js/Pages/Studio/IndexRedesigns.vue
 - Always use invokable controllers from wayfinder.
 
+### Eloquent
+- Never use `protected $with = [''];` on a model. Only do eager loading when necessary.
+
 ### Migrations
 - Don't add the `down` method.
 

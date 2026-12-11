@@ -93,11 +93,15 @@ return Application::configure(basePath: dirname(__DIR__))
                 return back();
             }
 
-            $message = $response->getStatusCode() >= 500 && app()->isProduction()
-                ? 'Something went wrong with the request. We have been notified.'
-                : $exception->getMessage();
-
-            toast()->error($message);
+            if ($response->getStatusCode() >= 500) {
+                if (app()->isProduction()) {
+                    toast()->error('Something went wrong with the request. We have been notified.');
+                } else {
+                    toast()->error('Dev: '.$exception->getMessage());
+                }
+            } else {
+                toast()->error($exception->getMessage());
+            }
 
             return back();
         });

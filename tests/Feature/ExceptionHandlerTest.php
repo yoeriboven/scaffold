@@ -94,7 +94,7 @@ describe('inertia requests', function () {
             ]);
     });
 
-    test('a failing request outside production redirects back with the exception message as a toast', function () {
+    test('a 4xx outside production redirects back with the exception message as a toast', function () {
         Route::middleware('web')->post('/failing-route', fn () => abort(400, 'Something exploded'));
 
         $this
@@ -103,6 +103,17 @@ describe('inertia requests', function () {
             ->post('/failing-route')
             ->assertRedirect('/previous-page')
             ->assertToast('Something exploded', FlashLevel::ERROR);
+    });
+
+    test('a 5xx outside production redirects back with the exception message as a toast', function () {
+        Route::middleware('web')->post('/failing-route', fn () => abort(500, 'Something exploded'));
+
+        $this
+            ->asInertia()
+            ->from('/previous-page')
+            ->post('/failing-route')
+            ->assertRedirect('/previous-page')
+            ->assertToast('Dev: Something exploded', FlashLevel::ERROR);
     });
 
     test('validation errors are left untouched', function () {
