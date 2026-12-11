@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
-import TextLink from '@/components/TextLink.vue';
-import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
-import { logout } from '@/routes';
-import { send } from '@/routes/verification';
+import { Head } from '@inertiajs/vue3';
+// Email verification is disabled. Restore these imports (and the form below) + Profile.vue.
+// import { Form } from '@inertiajs/vue3';
+// import TextLink from '@/components/TextLink.vue';
+// import { Button } from '@/components/ui/button';
+// import { Spinner } from '@/components/ui/spinner';
+// import { logout } from '@/routes';
+// import { send } from '@/routes/verification';
 
 defineOptions({
     layout: {
@@ -30,7 +32,7 @@ defineProps<{
         during registration.
     </div>
 
-    <Form
+    <!-- <Form
         v-bind="send.form()"
         class="space-y-6 text-center"
         v-slot="{ processing }"
@@ -43,5 +45,5 @@ defineProps<{
         <TextLink :href="logout()" as="button" class="mx-auto block text-sm">
             Log out
         </TextLink>
-    </Form>
+    </Form> -->
 </template>
