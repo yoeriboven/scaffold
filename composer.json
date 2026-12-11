@@ -18,6 +18,7 @@
         "laravel/wayfinder": "^0.1.14",
         "league/flysystem-aws-s3-v3": "^3.0",
         "spatie/cpu-load-health-check": "*",
+        "spatie/laravel-backup": "^10.5",
         "spatie/laravel-health": "^1.42",
         "spatie/laravel-schedule-monitor": "^4.3",
         "spatie/security-advisories-health-check": "^1.4"
