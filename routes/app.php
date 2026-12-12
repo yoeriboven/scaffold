@@ -10,7 +10,7 @@ use App\Http\Controllers\Teams\ShowTeamController;
 use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+Route::inertia('/', 'Dashboard')->name('dashboard');
 
 Route::get('team', ShowTeamController::class);
 Route::post('team/invite', InviteUserController::class);
