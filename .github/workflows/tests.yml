@@ -1,0 +1,74 @@
+name: tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    env:
+      DB_DATABASE: testdb
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: testdb
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: --health-cmd="pg_isready -U postgres" --health-interval=10s --health-timeout=5s --health-retries=3
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.6'
+          tools: composer:v2
+          coverage: none
+
+      # Installs the Node version specified in package.json
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: package.json
+
+      # Installs the NPM version specified in package.json
+      - name: Install npm
+        run: npm install -g npm@$(node -p "require('./package.json').engines.npm.replace('>=', '')")
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps chromium --only-shell
+
+      - name: Setup Application
+        run: composer setup
+
+      - name: Check for vulnerabilities
+        run: composer audit
+
+      - name: Run CI Checks
+        run: composer ci:check
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          path: |
+            storage/logs
+            tests/Browser/Screenshots
+          retention-days: 3

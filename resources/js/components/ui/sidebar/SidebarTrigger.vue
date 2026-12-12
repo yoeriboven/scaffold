@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue"
-import { Menu } from "@lucide/vue"
+import { PanelLeftClose, PanelLeftOpen } from "@lucide/vue"
 import { cn } from "@/lib/utils"
 import { Button } from '@/components/ui/button'
 import { useSidebar } from "./utils"
@@ -9,7 +9,7 @@ const props = defineProps<{
   class?: HTMLAttributes["class"]
 }>()
 
-const { toggleSidebar } = useSidebar()
+const { isMobile, state, toggleSidebar } = useSidebar()
 </script>
 
 <template>
@@ -18,10 +18,11 @@ const { toggleSidebar } = useSidebar()
     data-slot="sidebar-trigger"
     variant="ghost"
     size="icon"
-    :class="cn('h-7 w-7 md:hidden', props.class)"
+    :class="cn('h-7 w-7', props.class)"
     @click="toggleSidebar"
   >
-      <Menu />
-      <span class="sr-only">Toggle sidebar</span>
+    <PanelLeftOpen v-if="isMobile || state === 'collapsed'" />
+    <PanelLeftClose v-else />
+    <span class="sr-only">Toggle sidebar</span>
   </Button>
 </template>

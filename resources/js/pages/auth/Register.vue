@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
+import { Form, Head, setLayoutProps } from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import TextLink from '@/components/TextLink.vue';
@@ -8,42 +8,67 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { initializeTurnstile } from '@/composables/useTurnstile';
-import AuthLayout from '@/layouts/AuthLayout.vue';
 import { login } from '@/routes';
 import { store } from '@/routes/register';
 
-defineProps<{
-    passwordRules: string;
-    isLocal: boolean;
-}>();
-
 defineOptions({
-    layout: [
-        AuthLayout,
-        {
-            title: 'Create an account',
-            description: 'Enter your details below to create your account',
-        },
-    ],
+    layout: {
+        title: 'Create an account',
+        description: 'Enter your details below to create your account',
+    },
 });
 
-initializeTurnstile();
+const props = defineProps<{
+    passwordRules: string;
+    invitedTeamName: string | null;
+}>();
+
+if (props.invitedTeamName) {
+    setLayoutProps({
+        title: `Create an account to join ${props.invitedTeamName}`,
+        description: 'You have been invited to join this team.',
+    });
+}
+
+const { turnstileEnabled } = initializeTurnstile();
 </script>
 
 <template>
     <Head title="Register" />
 
-    <Form v-bind="store.form()" :reset-on-success="['password', 'password_confirmation']" v-slot="{ errors, processing }" class="flex flex-col gap-6">
+    <Form
+        v-bind="store.form()"
+        :reset-on-success="['password', 'password_confirmation']"
+        v-slot="{ errors, processing }"
+        class="flex flex-col gap-6"
+    >
         <div class="grid gap-6">
             <div class="grid gap-2">
                 <Label for="name">Name</Label>
-                <Input id="name" type="text" required v-focus :tabindex="1" autocomplete="name" name="name" placeholder="Full name" :defaultValue="isLocal ? 'Test user' : undefined" />
+                <Input
+                    id="name"
+                    type="text"
+                    required
+                    v-focus
+                    :tabindex="1"
+                    autocomplete="name"
+                    name="name"
+                    placeholder="Full name"
+                />
                 <InputError :message="errors.name" />
             </div>
 
             <div class="grid gap-2">
                 <Label for="email">Email address</Label>
-                <Input id="email" type="email" required :tabindex="2" autocomplete="email" name="email" placeholder="email@example.com" :defaultValue="isLocal ? 'test@yoeri.me' : undefined" />
+                <Input
+                    id="email"
+                    type="email"
+                    required
+                    :tabindex="2"
+                    autocomplete="email"
+                    name="email"
+                    placeholder="email@example.com"
+                />
                 <InputError :message="errors.email" />
             </div>
 
@@ -57,7 +82,6 @@ initializeTurnstile();
                     name="password"
                     placeholder="Password"
                     :passwordrules="passwordRules"
-                    :defaultValue="isLocal ? 'password' : undefined"
                 />
                 <InputError :message="errors.password" />
             </div>
@@ -72,18 +96,26 @@ initializeTurnstile();
                     name="password_confirmation"
                     placeholder="Confirm password"
                     :passwordrules="passwordRules"
-                    :defaultValue="isLocal ? 'password' : undefined"
                 />
                 <InputError :message="errors.password_confirmation" />
             </div>
 
-            <div>
+            <div v-if="turnstileEnabled">
                 <div id="turnstile-container" class="mt-4"></div>
 
-                <InputError class="mt-2" :message="errors['cf-turnstile-response']" />
+                <InputError
+                    class="mt-2"
+                    :message="errors['cf-turnstile-response']"
+                />
             </div>
 
-            <Button type="submit" class="mt-2 w-full" tabindex="5" :disabled="processing" data-test="register-user-button">
+            <Button
+                type="submit"
+                class="mt-2 w-full"
+                tabindex="5"
+                :disabled="processing"
+                data-test="register-user-button"
+            >
                 <Spinner v-if="processing" />
                 Create account
             </Button>
@@ -91,7 +123,12 @@ initializeTurnstile();
 
         <div class="text-center text-sm text-muted-foreground">
             Already have an account?
-            <TextLink :href="login()" class="underline underline-offset-4" :tabindex="6">Log in</TextLink>
+            <TextLink
+                :href="login()"
+                class="underline underline-offset-4"
+                :tabindex="6"
+                >Log in</TextLink
+            >
         </div>
     </Form>
 </template>

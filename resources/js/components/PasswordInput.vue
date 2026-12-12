@@ -23,7 +23,13 @@ defineExpose({
 
 <template>
     <div class="relative">
-        <Input v-focus="props.autofocus" ref="inputRef" :type="showPassword ? 'text' : 'password'" :class="cn('pr-10', props.class)" v-bind="$attrs" />
+        <Input
+            v-focus="props.autofocus"
+            ref="inputRef"
+            :type="showPassword ? 'text' : 'password'"
+            :class="cn('pr-10', props.class)"
+            v-bind="$attrs"
+        />
         <button
             type="button"
             @click="showPassword = !showPassword"

@@ -31,9 +31,6 @@ pest()->extend(TestCase::class)
     ->in('Browser');
 
 pest()->extend(TestCase::class)
-    ->in('ArchitectureTest.php');
-
-pest()->extend(TestCase::class)
     ->in('InfrastructureTest.php');
 
 /*

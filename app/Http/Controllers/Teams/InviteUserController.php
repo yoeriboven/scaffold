@@ -17,13 +17,7 @@ class InviteUserController
     {
         abort_unless(
             auth()->user()->hasTeamPermissionTo(TeamPermission::MANAGE_TEAM),
-            403
-        );
-
-        abort_if(
-            RateLimiter::tooManyAttempts($this->rateLimiterKey(currentTeam()->id, $request->email), 1),
-            429,
-            trans('You can only send an invite to the same team member once per day.')
+            403,
         );
 
         $request->validate([
@@ -37,6 +31,12 @@ class InviteUserController
                 },
             ],
         ]);
+
+        abort_if(
+            RateLimiter::tooManyAttempts($this->rateLimiterKey(currentTeam()->id, $request->email), 1),
+            429,
+            trans('You can only send an invite to the same team member once per day.')
+        );
 
         $invitation = currentTeam()->invite($request->email);
 

@@ -53,6 +53,11 @@ trait HasTeams
         ]);
     }
 
+    public function belongsToTeam(Team $team): bool
+    {
+        return $this->teams()->whereKey($team->id)->exists();
+    }
+
     public function switchTeam(Team $team): void
     {
         $this->teams()->updateExistingPivot($team, ['updated_at' => now()]);

@@ -1,5 +1,5 @@
 import type { Directive } from 'vue';
-import type { Auth } from '@/types/auth';
+import type { Auth, Permissions } from '@/types/auth';
 
 // Extend ImportMeta interface for Vite...
 declare module 'vite/client' {
@@ -19,6 +19,8 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
+            permissions: Permissions;
+            sidebarOpen: boolean;
             [key: string]: unknown;
         };
     }
@@ -44,11 +46,15 @@ interface TurnstileRenderOptions {
     'error-callback'?: () => void;
     theme?: 'light' | 'dark' | 'auto';
     size?: 'normal' | 'compact';
+    appearance?: 'always' | 'execute' | 'interaction-only';
     action?: string;
 }
 
 interface Turnstile {
-    render: (container: string | HTMLElement, options: TurnstileRenderOptions) => string;
+    render: (
+        container: string | HTMLElement,
+        options: TurnstileRenderOptions,
+    ) => string;
     reset: (widgetId?: string) => void;
     remove: (widgetId?: string) => void;
     getResponse: (widgetId?: string) => string | undefined;

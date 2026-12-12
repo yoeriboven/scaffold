@@ -18,7 +18,7 @@ test('sends verification notification', function () {
 
     $this->actingAs($user)
         ->post(route('verification.send'))
-        ->assertRedirect(route('front.home'));
+        ->assertRedirect(route('home'));
 
     Notification::assertSentTo($user, VerifyEmail::class);
 });

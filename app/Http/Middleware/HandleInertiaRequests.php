@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Domains\Teams\Enum\TeamPermission;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -17,6 +18,16 @@ class HandleInertiaRequests extends Middleware
      * @var string
      */
     protected $rootView = 'app';
+
+    /**
+     * Defines the routes that should not use SSR.
+     *
+     * @var array<int, string>
+     */
+    protected $withoutSsr = [
+        'app',
+        'app/*',
+    ];
 
     /**
      * Determines the current asset version.
@@ -37,12 +48,22 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user ? [
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'avatar' => null,
+                ] : null,
             ],
+            'permissions' => [
+                'manage_team' => $user?->hasTeamPermissionTo(TeamPermission::MANAGE_TEAM) ?? false,
+            ],
+            'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }
 }

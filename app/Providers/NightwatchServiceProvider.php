@@ -24,8 +24,6 @@ class NightwatchServiceProvider extends ServiceProvider
     private array $commandsToReject = [
         'horizon:snapshot',
         'health:queue-check-heartbeat',
-        // Should sample instead of reject. Use command as key and sample rate as value
-        'calendar:send-showing-reminders',
     ];
 
     private array $tableQueriesToReject = [

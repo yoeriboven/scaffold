@@ -127,7 +127,7 @@ return [
          * If not specified, the file extension will be .archive for MongoDB and .sql for all other databases
          * The file extension should be specified without a leading .
          */
-        'database_dump_file_extension' => 'backup',
+        'database_dump_file_extension' => '',
 
         'destination' => [
             /*
@@ -165,6 +165,7 @@ return [
              * The disk names on which the backups will be stored.
              */
             'disks' => [
+                'local',
                 'r2-private',
                 's3-private',
             ],
@@ -182,7 +183,7 @@ return [
 
         /*
          * The password to be used for archive encryption.
-         * Set to `null` to disable encryption.
+         * Set to `null` or leave it empty to disable encryption.
          */
         'password' => env('BACKUP_ARCHIVE_PASSWORD'),
 
@@ -200,7 +201,7 @@ return [
          * After creating the zip, verify it can be opened and contains files.
          * Recommended for critical backups but adds a small overhead.
          */
-        'verify_backup' => true,
+        'verify_backup' => false,
 
         /*
          * The number of attempts, in case the backup command encounters an exception
@@ -223,12 +224,12 @@ return [
      */
     'notifications' => [
         'notifications' => [
-            BackupHasFailedNotification::class => ['mail'],
-            UnhealthyBackupWasFoundNotification::class => ['mail'],
-            CleanupHasFailedNotification::class => ['mail'],
-            BackupWasSuccessfulNotification::class => ['mail'],
-            HealthyBackupWasFoundNotification::class => ['mail'],
-            CleanupWasSuccessfulNotification::class => ['mail'],
+            BackupHasFailedNotification::class => [''],
+            UnhealthyBackupWasFoundNotification::class => [''],
+            CleanupHasFailedNotification::class => [''],
+            BackupWasSuccessfulNotification::class => [''],
+            HealthyBackupWasFoundNotification::class => [''],
+            CleanupWasSuccessfulNotification::class => [''],
         ],
 
         /*

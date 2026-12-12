@@ -34,7 +34,7 @@ class HorizonConfig
     private function supervisors(): array
     {
         $defaults = config('horizon.custom.defaults', []);
-        $overrides = config('horizon.custom.queues', []);
+        $overrides = config('horizon.custom.overrides', []);
         $orderedQueues = $this->orderedQueues();
 
         return collect(Queue::cases())

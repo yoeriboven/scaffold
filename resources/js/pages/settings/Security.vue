@@ -6,34 +6,27 @@ import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import AppLayout from '@/layouts/AppLayout.vue';
-import SettingsLayout from '@/layouts/settings/Layout.vue';
-import ManageTwoFactor from '@/pages/settings/components/ManageTwoFactor.vue';
-import type { Props as ManageTwoFactorProps } from '@/pages/settings/components/ManageTwoFactor.vue';
 import { edit } from '@/routes/security';
+import type { Props as ManageTwoFactorProps } from '@/components/ManageTwoFactor.vue';
+import ManageTwoFactor from '@/components/ManageTwoFactor.vue';
 
+// oxfmt-ignore
 type Props = {
     passwordRules: string;
-} & ManageTwoFactorProps;
+} &
+    ManageTwoFactorProps;
 
 const props = defineProps<Props>();
 
 defineOptions({
-    layout: [
-        [
-            AppLayout,
+    layout: {
+        breadcrumbs: [
             {
-                title: 'Settings',
-                breadcrumbs: [
-                    {
-                        title: 'Security settings',
-                        href: edit(),
-                    },
-                ],
+                title: 'Security settings',
+                href: edit(),
             },
         ],
-        SettingsLayout,
-    ],
+    },
 });
 </script>
 
@@ -43,7 +36,11 @@ defineOptions({
     <h1 class="sr-only">Security settings</h1>
 
     <div class="space-y-6">
-        <Heading variant="small" title="Update password" description="Ensure your account is using a long, random password to stay secure" />
+        <Heading
+            variant="small"
+            title="Update password"
+            description="Ensure your account is using a long, random password to stay secure"
+        />
 
         <Form
             v-bind="SecurityController.update.form()"
@@ -51,19 +48,36 @@ defineOptions({
                 preserveScroll: true,
             }"
             reset-on-success
-            :reset-on-error="['password', 'password_confirmation', 'current_password']"
+            :reset-on-error="[
+                'password',
+                'password_confirmation',
+                'current_password',
+            ]"
             class="space-y-6"
             v-slot="{ errors, processing }"
         >
             <div class="grid gap-2">
                 <Label for="current_password">Current password</Label>
-                <PasswordInput id="current_password" name="current_password" class="mt-1 block w-full" autocomplete="current-password" placeholder="Current password" />
+                <PasswordInput
+                    id="current_password"
+                    name="current_password"
+                    class="mt-1 block w-full"
+                    autocomplete="current-password"
+                    placeholder="Current password"
+                />
                 <InputError :message="errors.current_password" />
             </div>
 
             <div class="grid gap-2">
                 <Label for="password">New password</Label>
-                <PasswordInput id="password" name="password" class="mt-1 block w-full" autocomplete="new-password" placeholder="New password" :passwordrules="props.passwordRules" />
+                <PasswordInput
+                    id="password"
+                    name="password"
+                    class="mt-1 block w-full"
+                    autocomplete="new-password"
+                    placeholder="New password"
+                    :passwordrules="props.passwordRules"
+                />
                 <InputError :message="errors.password" />
             </div>
 
@@ -81,10 +95,19 @@ defineOptions({
             </div>
 
             <div class="flex items-center gap-4">
-                <Button :disabled="processing" data-test="update-password-button"> Save </Button>
+                <Button
+                    :disabled="processing"
+                    data-test="update-password-button"
+                >
+                    Save
+                </Button>
             </div>
         </Form>
     </div>
 
-    <ManageTwoFactor :canManageTwoFactor="canManageTwoFactor" :requiresConfirmation="requiresConfirmation" :twoFactorEnabled="twoFactorEnabled" />
+    <ManageTwoFactor
+        :canManageTwoFactor="canManageTwoFactor"
+        :requiresConfirmation="requiresConfirmation"
+        :twoFactorEnabled="twoFactorEnabled"
+    />
 </template>

@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-pest()->group('architecture');
-
 arch()->preset()->php();
 arch()->preset()->security();
 

@@ -44,7 +44,7 @@ describe('horizon supervisor configuration', function () {
         config()->set('horizon.custom', [
             // `queue` here must always be overwritten by the ordered list.
             'defaults' => ['timeout' => 90, 'tries' => 5, 'queue' => ['ignored']],
-            'queues' => [
+            'overrides' => [
                 Queue::Default->value => ['tries' => 1],
             ],
         ]);

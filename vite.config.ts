@@ -6,8 +6,6 @@ import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
-const controlStatements = ['if', 'return', 'for', 'while', 'do', 'switch', 'try', 'throw'];
-
 export default defineConfig({
     plugins: lazyPlugins(() => [
         laravel({
@@ -33,9 +31,18 @@ export default defineConfig({
             formVariants: true,
         }),
     ]),
+    server: {
+        watch: {
+            ignored: [
+                '**/.agents/**',
+                '**/.claude/**',
+                '**/.cursor/**',
+                '**/.junie/**',
+                '**/vendor/**',
+            ],
+        },
+    },
     lint: {
-        plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'import', 'vue'],
-        jsPlugins: ['@stylistic/eslint-plugin'],
         ignorePatterns: [
             'vendor/**',
             'node_modules/**',
@@ -47,27 +54,13 @@ export default defineConfig({
             'resources/js/routes/**',
             'resources/js/wayfinder/**',
         ],
-        rules: {
-            curly: ['error', 'all'],
-            'typescript/no-explicit-any': 'off',
-            'typescript/consistent-type-imports': ['error', { prefer: 'type-imports', fixStyle: 'separate-type-imports' }],
-            'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
-            '@stylistic/brace-style': ['error', '1tbs', { allowSingleLine: false }],
-            '@stylistic/padding-line-between-statements': [
-                'error',
-                ...controlStatements.flatMap((statement) => [
-                    { blankLine: 'always', prev: '*', next: statement },
-                    { blankLine: 'always', prev: statement, next: '*' },
-                ]),
-            ],
-        },
         options: {
             denyWarnings: true,
             typeAware: true,
         },
     },
     fmt: {
-        printWidth: 200,
+        printWidth: 80,
         tabWidth: 4,
         singleQuote: true,
         semi: true,
@@ -75,29 +68,10 @@ export default defineConfig({
         htmlWhitespaceSensitivity: 'css',
         ignorePatterns: [
             '.github/**',
-            '.ai/**',
-            '.claude/**',
-            '**/*.md',
-            '.mcp.json',
-            'boost.json',
             'composer.json',
-            'package.json',
-            'tsconfig.json',
             'resources/js/components/ui/*',
             'resources/views/mail/*',
         ],
-        overrides: [
-            {
-                files: ['**/*.yml', '**/*.yaml'],
-                options: { tabWidth: 2 },
-            },
-        ],
-        sortImports: {
-            groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
-            internalPattern: ['@/'],
-            ignoreCase: true,
-            newlinesBetween: false,
-        },
         sortTailwindcss: {
             functions: ['clsx', 'cn', 'cva'],
             stylesheet: 'resources/css/app.css',
