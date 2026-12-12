@@ -59,28 +59,16 @@ jobs:
       - name: Install npm
         run: npm install -g npm@$(node -p "require('./package.json').engines.npm.replace('>=', '')")
 
-      - name: Copy environment file
-        run: cp .env.testing .env
-
-      - name: Install Composer dependencies
-        run: composer install --prefer-dist --no-interaction --no-progress
-
-      - name: Composer audit
-        run: composer audit
-
-      - name: Generate app key
-        run: php artisan key:generate
-
-      - name: Install NPM dependencies
-        run: npm ci
-
-      - name: Build assets
-        run: npm run build
-
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps chromium --only-shell
 
-      - name: Run Tests
+      - name: Setup Application
+        run: composer setup
+
+      - name: Check for vulnerabilities
+        run: composer audit
+
+      - name: Run CI Checks
         run: php artisan test
 
       - name: Upload artifacts
