@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Domains\Teams\Enum\TeamPermission;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -48,6 +49,9 @@ class HandleInertiaRequests extends Middleware
                     'email' => $user->email,
                     'avatar' => null,
                 ] : null,
+            ],
+            'permissions' => [
+                'manage_team' => $user?->hasTeamPermissionTo(TeamPermission::MANAGE_TEAM) ?? false,
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

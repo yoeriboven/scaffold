@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import { LayoutGrid, Users } from '@lucide/vue';
 import ShowTeamController from '@/actions/App/Http/Controllers/Teams/ShowTeamController';
 import AppLogo from '@/components/AppLogo.vue';
@@ -26,6 +26,7 @@ const mainNavItems: NavItem[] = [
     },
 ];
 
+const page = usePage();
 const { isCurrentUrl } = useCurrentUrl();
 </script>
 
@@ -48,14 +49,14 @@ const { isCurrentUrl } = useCurrentUrl();
         </SidebarContent>
 
         <SidebarFooter>
-            <SidebarMenu>
+            <SidebarMenu v-if="page.props.permissions.manage_team">
                 <SidebarMenuItem>
                     <SidebarMenuButton
                         as-child
                         :is-active="isCurrentUrl(ShowTeamController())"
                         tooltip="Team"
                     >
-                        <Link :href="ShowTeamController()">
+                        <Link :href="ShowTeamController()" data-test="sidebar-team-link">
                             <Users />
                             <span>Team</span>
                         </Link>
