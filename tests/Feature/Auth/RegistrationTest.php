@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Domains\Teams\Models\Invitation;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Inertia\Testing\AssertableInertia as Assert;
 use Laravel\Fortify\Features;
 
@@ -42,6 +44,12 @@ test('new users can register', function () {
         'password_confirmation' => 'password',
     ]);
 
-    $this->assertAuthenticated();
     $response->assertRedirect(route('dashboard', absolute: false));
+
+    $user = User::firstWhere('email', 'test@example.com');
+
+    expect($user->name)->toBe('Test User');
+    expect(Hash::check('password', $user->password))->toBeTrue();
+
+    $this->assertAuthenticatedAs($user);
 });
