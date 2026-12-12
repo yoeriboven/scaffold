@@ -19,11 +19,18 @@ class AcceptInvitationController
         return Inertia::render('onboarding/Invitation', [
             'invitationId' => $invitation->public_id,
             'teamName' => $invitation->team->name,
+            'isAlreadyMember' => auth()->user()->belongsToTeam($invitation->team),
         ]);
     }
 
     public function store(Invitation $invitation)
     {
+        abort_if(
+            auth()->user()->belongsToTeam($invitation->team),
+            409,
+            trans('You are already a member of this team.')
+        );
+
         DB::transaction(function () use ($invitation) {
             auth()->user()->joinTeam($invitation->team, TeamRole::MEMBER);
 

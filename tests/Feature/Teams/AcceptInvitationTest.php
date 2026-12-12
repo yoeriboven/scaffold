@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Domains\Teams\Models\Invitation;
 use App\Http\Controllers\Teams\AcceptInvitationController;
 use App\Models\User;
+use App\Support\Flash\FlashLevel;
 use Inertia\Testing\AssertableInertia as Assert;
 
 describe('show', function () {
@@ -21,6 +22,7 @@ describe('show', function () {
                 ->component('onboarding/Invitation')
                 ->where('invitationId', $invitation->public_id)
                 ->where('teamName', $invitation->team->name)
+                ->where('isAlreadyMember', false)
             );
     });
 
@@ -42,6 +44,22 @@ describe('show', function () {
             ->get(action([AcceptInvitationController::class, 'show'], $invitation))
             ->assertRedirect(route('login'))
             ->assertSessionHas('invitation', $invitation->public_id);
+    });
+
+    test('a user who is already in the team is told they are already a member', function () {
+        $invitation = Invitation::factory()->create();
+        $user = User::factory()->memberOf($invitation->team)->create();
+
+        $this
+            ->actingAs($user)
+            ->withSession(['invitation' => $invitation->public_id])
+            ->get(action([AcceptInvitationController::class, 'show'], $invitation))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('onboarding/Invitation')
+                ->where('isAlreadyMember', true)
+            )
+            ->assertSessionMissing('invitation');
     });
 
     test('an unknown invitation returns 404', function () {
@@ -71,6 +89,23 @@ describe('store', function () {
         ]);
 
         $this->assertModelMissing($invitation);
+    });
+
+    test('a user who is already in the team cannot accept the invitation again', function () {
+        $invitation = Invitation::factory()->create();
+        $user = User::factory()->memberOf($invitation->team)->create();
+        $showUrl = action([AcceptInvitationController::class, 'show'], $invitation);
+
+        $this
+            ->actingAs($user)
+            ->asInertia()
+            ->from($showUrl)
+            ->post(action([AcceptInvitationController::class, 'store'], $invitation))
+            ->assertRedirect($showUrl)
+            ->assertToast('You are already a member of this team.', FlashLevel::ERROR);
+
+        expect($user->teams()->whereKey($invitation->team_id)->count())->toBe(1);
+        $this->assertModelExists($invitation);
     });
 
     test('a guest cannot accept an invitation', function () {
