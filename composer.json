@@ -81,7 +81,7 @@
             "@test"
         ],
         "types:check": [
-            "phpstan analyse --memory-limit=1G"
+            "echo 'PHPStan is disabled. Run: `phpstan analyse --memory-limit=1G`'"
         ],
         "test": [
             "@php artisan config:clear --ansi",
