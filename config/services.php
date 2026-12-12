@@ -42,6 +42,7 @@ return [
     ],
 
     'turnstile' => [
+        'enabled' => env('CLOUDFLARE_TURSTILE_ENABLED', true),
         'secret' => env('CLOUDFLARE_TURNSTILE_SECRET_KEY', ''),
     ],
 

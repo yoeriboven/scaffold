@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Domains\Teams\Enum\TeamRole;
+use App\Domains\Teams\Models\Team;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -58,5 +60,15 @@ class UserFactory extends Factory
             'two_factor_recovery_codes' => encrypt(json_encode(['recovery-code-1'])),
             'two_factor_confirmed_at' => now(),
         ]);
+    }
+
+    /**
+     * Indicate that the user is a member of the given team.
+     */
+    public function memberOf(Team $team, TeamRole $role = TeamRole::MEMBER): static
+    {
+        return $this->afterCreating(function (User $user) use ($team, $role) {
+            $user->joinTeam($team, $role);
+        });
     }
 }

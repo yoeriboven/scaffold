@@ -11,6 +11,9 @@
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
         </testsuite>
+        <testsuite name="Browser">
+            <directory>tests/Browser</directory>
+        </testsuite>
         <testsuite name="Infrastructure">
             <file>tests/InfrastructureTest.php</file>
         </testsuite>
@@ -36,5 +39,6 @@
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
         <env name="LARAVEL_CLOUDFLARE_ENABLED" value="false"/>
+        <env name="CLOUDFLARE_TURSTILE_ENABLED" value="false"/>
     </php>
 </phpunit>

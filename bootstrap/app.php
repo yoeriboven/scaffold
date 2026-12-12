@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Http\Middleware\AddInvitationToSession;
 use App\Http\Middleware\ConfigureNightwatchSampling;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
+use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -43,6 +45,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->replace(
             TrustProxies::class,
             CloudflareTrustProxies::class,
+        );
+
+        /**
+         * AddInvitationToSession should always run before auth or on unauthenticated we would
+         * be redirected away and never get to add the invitation to the session.
+         */
+        $middleware->prependToPriorityList(
+            before: AuthenticatesRequests::class,
+            prepend: AddInvitationToSession::class,
         );
     })
     ->withExceptions(function (Exceptions $exceptions): void {

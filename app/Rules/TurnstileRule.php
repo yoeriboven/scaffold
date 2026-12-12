@@ -12,7 +12,7 @@ class TurnstileRule implements ValidationRule
 {
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (config('services.turnstile.secret') === '') {
+        if (! config('services.turnstile.enabled')) {
             return;
         }
 
