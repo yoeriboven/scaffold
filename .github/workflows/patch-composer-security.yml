@@ -17,7 +17,7 @@ jobs:
       PACKAGES_LIST: ${{ join(github.event.client_payload.packages, ', ') }}
       BRANCH: security/composer-patches-${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           token: ${{ secrets.CREATE_PR_TOKEN }}
 

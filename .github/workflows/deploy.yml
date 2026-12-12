@@ -50,7 +50,7 @@ jobs:
 
       # Installs the Node version specified in package.json
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version-file: package.json
 
