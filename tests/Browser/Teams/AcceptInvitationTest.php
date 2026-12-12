@@ -11,8 +11,10 @@ test('an unregistered user can accept an invitation through the link in their ma
 
     visit($invitation->url())
         ->assertUrlIs(route('login'))
+        ->assertSee('Log in to join '.$invitation->team->name)
         ->click('Sign up')
         ->assertUrlIs(route('register'))
+        ->assertSee('Create an account to join '.$invitation->team->name)
         ->fill('name', 'Invitee')
         ->fill('email', 'invitee@example.com')
         ->fill('password', 'password')
@@ -44,6 +46,7 @@ test('a registered user can accept an invitation through the link in their mailb
     // A guest is sent to login first; the invitation is remembered server-side.
     visit($invitation->url())
         ->assertUrlIs(route('login'))
+        ->assertSee('Log in to join '.$invitation->team->name)
         ->fill('email', 'invitee@example.com')
         ->fill('password', 'password')
         ->click('Log in')

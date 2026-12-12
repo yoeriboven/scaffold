@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
+import { Form, Head, setLayoutProps } from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import TextLink from '@/components/TextLink.vue';
@@ -11,16 +11,24 @@ import { initializeTurnstile } from '@/composables/useTurnstile';
 import { login } from '@/routes';
 import { store } from '@/routes/register';
 
-defineProps<{
-    passwordRules: string;
-}>();
-
 defineOptions({
     layout: {
         title: 'Create an account',
         description: 'Enter your details below to create your account',
     },
 });
+
+const props = defineProps<{
+    passwordRules: string;
+    invitedTeamName: string | null;
+}>();
+
+if (props.invitedTeamName) {
+    setLayoutProps({
+        title: `Create an account to join ${props.invitedTeamName}`,
+        description: 'You have been invited to join this team.',
+    });
+}
 
 const { turnstileEnabled } = initializeTurnstile();
 </script>

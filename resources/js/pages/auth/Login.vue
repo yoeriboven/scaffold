@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
+import { Form, Head, setLayoutProps } from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import TextLink from '@/components/TextLink.vue';
@@ -19,10 +19,18 @@ defineOptions({
     },
 });
 
-defineProps<{
+const props = defineProps<{
     status?: string;
     canResetPassword: boolean;
+    invitedTeamName: string | null;
 }>();
+
+if (props.invitedTeamName) {
+    setLayoutProps({
+        title: `Log in to join ${props.invitedTeamName}`,
+        description: 'You have been invited to join this team.',
+    });
+}
 </script>
 
 <template>
