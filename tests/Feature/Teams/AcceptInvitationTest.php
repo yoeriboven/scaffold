@@ -62,6 +62,18 @@ describe('show', function () {
             ->assertSessionMissing('invitation');
     });
 
+    test('a guest who logs in after opening the invitation is sent back to it', function () {
+        $invitation = Invitation::factory()->create();
+        $user = User::factory()->create();
+        $showUrl = action([AcceptInvitationController::class, 'show'], $invitation);
+
+        $this->get($showUrl)->assertRedirect(route('login'));
+
+        $this
+            ->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
+            ->assertRedirect($showUrl);
+    });
+
     test('an unknown invitation returns 404', function () {
         $user = User::factory()->create();
 

@@ -14,6 +14,13 @@ class AcceptInvitationController
 {
     public function show(Invitation $invitation)
     {
+        // Save the invitation to the session before sending guests off to the authentication pages.
+        if (auth()->guest()) {
+            Session::put('invitation', $invitation->public_id);
+
+            return redirect()->guest(route('login'));
+        }
+
         Session::remove('invitation');
 
         return Inertia::render('onboarding/AcceptInvitation', [

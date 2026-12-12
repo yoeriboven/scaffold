@@ -7,25 +7,23 @@ use App\Http\Controllers\Settings\SecurityController;
 use App\Http\Controllers\Teams\AcceptInvitationController;
 use App\Http\Controllers\Teams\InviteUserController;
 use App\Http\Controllers\Teams\ShowTeamController;
-use App\Http\Middleware\AddInvitationToSession;
-use App\Http\Middleware\RedirectToPendingInvitation;
 use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
 
-Route::middleware(['auth', 'verified', RedirectToPendingInvitation::class])->group(function () {
+// Link user clicks to join the team. Guests are sent to log in or register first.
+// Not behind `verified`: see the note at Features::emailVerification() in config/fortify.php.
+Route::get('team/invite/{invitation}', [AcceptInvitationController::class, 'show'])
+    ->name('invitation.accept.show');
+
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
 
     /* Team */
     Route::get('team', ShowTeamController::class);
 
     Route::post('team/invite', InviteUserController::class);
-
-    // Link user clicks to join the team
-    Route::middleware([AddInvitationToSession::class])
-        ->get('team/invite/{invitation}', [AcceptInvitationController::class, 'show'])
-        ->name('invitation.accept.show');
 
     // URL of the form to accept the invitation
     Route::post('team/invite/{invitation}', [AcceptInvitationController::class, 'store'])

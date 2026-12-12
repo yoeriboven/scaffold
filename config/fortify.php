@@ -148,6 +148,12 @@ return [
     'features' => [
         Features::registration(),
         Features::resetPasswords(),
+        /**
+         * When enabling email verification: the invitation link route
+         * (`invitation.accept.show` in routes/web.php) is outside the
+         * `auth`/`verified` group, so guests can open it. Add a verified
+         * check to AcceptInvitationController::show() for logged-in users.
+         */
         // Features::emailVerification(),
         Features::twoFactorAuthentication([
             'confirm' => true,
