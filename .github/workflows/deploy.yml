@@ -21,6 +21,7 @@ jobs:
       DB_DATABASE: testdb
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
+      LOGSNAG_API_KEY: ${{ secrets.LOGSNAG_API_KEY }}
 
     name: Deploy
 
@@ -94,3 +95,27 @@ jobs:
       - name: Deploy to server
         if: success() && github.ref == 'refs/heads/main'
         run: curl --fail-with-body -X POST "${{ secrets.FORGE_DEPLOY_URL }}"
+
+      - name: Notify LogSnag
+        if: always() && env.LOGSNAG_API_KEY != ''
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            EVENT="CI succeeded"
+            ICON="✅"
+            NOTIFY=false
+          else
+            EVENT="CI failed"
+            ICON="❌"
+            NOTIFY=true
+          fi
+
+          curl --location --request POST 'https://api.logsnag.com/v1/log' \
+          --header "Authorization: Bearer $LOGSNAG_API_KEY" \
+          --header "Content-Type: application/json" \
+          --data-raw "{
+              \"project\": \"[project name]\",
+              \"channel\": \"deployments\",
+              \"event\": \"$EVENT\",
+              \"icon\": \"$ICON\",
+              \"notify\": $NOTIFY
+          }"
