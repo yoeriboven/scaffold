@@ -16,7 +16,7 @@ class AcceptInvitationController
     {
         Session::remove('invitation');
 
-        return Inertia::render('onboarding/Invitation', [
+        return Inertia::render('onboarding/AcceptInvitation', [
             'invitationId' => $invitation->public_id,
             'teamName' => $invitation->team->name,
             'isAlreadyMember' => auth()->user()->belongsToTeam($invitation->team),

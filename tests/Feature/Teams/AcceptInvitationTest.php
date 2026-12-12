@@ -19,7 +19,7 @@ describe('show', function () {
             ->get(action([AcceptInvitationController::class, 'show'], $invitation))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('onboarding/Invitation')
+                ->component('onboarding/AcceptInvitation')
                 ->where('invitationId', $invitation->public_id)
                 ->where('teamName', $invitation->team->name)
                 ->where('isAlreadyMember', false)
@@ -56,7 +56,7 @@ describe('show', function () {
             ->get(action([AcceptInvitationController::class, 'show'], $invitation))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('onboarding/Invitation')
+                ->component('onboarding/AcceptInvitation')
                 ->where('isAlreadyMember', true)
             )
             ->assertSessionMissing('invitation');
