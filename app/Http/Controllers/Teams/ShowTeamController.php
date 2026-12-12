@@ -24,13 +24,12 @@ class ShowTeamController
             'team' => [
                 'members' => currentTeam()
                     ->users()
-                    ->withPivot(['role', 'permissions'])
                     ->get()
                     ->map(function (User $member) {
                         return [
                             'name' => $member->name,
                             'email' => $member->email,
-                            'role' => TeamRole::from($member->pivot->role)->label(),
+                            'role' => $member->membership->role->label(),
                         ];
                     }),
                 'invitations' => currentTeam()
