@@ -3,6 +3,7 @@ import { Form, Head } from '@inertiajs/vue3';
 import AcceptInvitationController from '@/actions/App/Http/Controllers/Teams/AcceptInvitationController';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
+import AuthLayout from '@/layouts/AuthLayout.vue';
 
 const props = defineProps<{
     invitationId: string;
@@ -10,10 +11,13 @@ const props = defineProps<{
 }>();
 
 defineOptions({
-    layout: {
-        title: 'You have been invited',
-        description: 'Accept this invitation to join the team',
-    },
+    layout: [
+        AuthLayout,
+        {
+            title: 'You have been invited',
+            description: 'Accept this invitation to join the team',
+        },
+    ],
 });
 </script>
 

@@ -3,6 +3,7 @@
     "rules": {
         "declare_strict_types": true,
         "strict_comparison": true,
-        "strict_param": true
+        "strict_param": true,
+        "single_trait_insert_per_statement": true
     }
 }

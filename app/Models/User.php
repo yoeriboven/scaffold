@@ -33,7 +33,11 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasPublicId, HasTeams, Notifiable, TwoFactorAuthenticatable;
+    use HasFactory;
+    use HasPublicId;
+    use HasTeams;
+    use Notifiable;
+    use TwoFactorAuthenticatable;
 
     /**
      * Get the attributes that should be cast.
