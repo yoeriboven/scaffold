@@ -19,6 +19,7 @@
         </testsuite>
         <testsuite name="Infrastructure">
             <file>tests/InfrastructureTest.php</file>
+            <file>tests/ArchitectureTest.php</file>
         </testsuite>
     </testsuites>
     <source>
