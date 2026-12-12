@@ -27,7 +27,9 @@ const teamInitials = computed(() => getInitials(props.teamName));
 
     <div class="flex flex-col items-center gap-6 text-center">
         <div class="relative">
-            <div class="flex size-16 items-center justify-center rounded-2xl bg-primary text-xl font-semibold text-primary-foreground shadow-sm">
+            <div
+                class="flex size-16 items-center justify-center rounded-2xl bg-primary text-xl font-semibold text-primary-foreground shadow-sm"
+            >
                 {{ teamInitials }}
             </div>
             <div
@@ -40,8 +42,13 @@ const teamInitials = computed(() => getInitials(props.teamName));
 
         <template v-if="props.isAlreadyMember">
             <div class="space-y-1.5">
-                <h1 class="text-xl font-semibold">You're already in {{ props.teamName }}</h1>
-                <p class="text-sm text-muted-foreground">You are already a member of this team. There is nothing left to do.</p>
+                <h1 class="text-xl font-semibold">
+                    You're already in {{ props.teamName }}
+                </h1>
+                <p class="text-sm text-muted-foreground">
+                    You are already a member of this team. There is nothing left
+                    to do.
+                </p>
             </div>
 
             <Button as-child class="w-full">
@@ -49,10 +56,17 @@ const teamInitials = computed(() => getInitials(props.teamName));
             </Button>
         </template>
 
-        <Form v-else v-bind="AcceptInvitationController.store.form(props.invitationId)" v-slot="{ processing }" class="flex w-full flex-col gap-6">
+        <Form
+            v-else
+            v-bind="AcceptInvitationController.store.form(props.invitationId)"
+            v-slot="{ processing }"
+            class="flex w-full flex-col gap-6"
+        >
             <div class="space-y-1.5">
                 <h1 class="text-xl font-semibold">Join {{ props.teamName }}</h1>
-                <p class="text-sm text-muted-foreground">You have been invited to join this team.</p>
+                <p class="text-sm text-muted-foreground">
+                    You have been invited to join this team.
+                </p>
             </div>
 
             <Button type="submit" class="w-full" :disabled="processing">

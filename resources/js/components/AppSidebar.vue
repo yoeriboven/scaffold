@@ -56,7 +56,10 @@ const { isCurrentUrl } = useCurrentUrl();
                         :is-active="isCurrentUrl(ShowTeamController())"
                         tooltip="Team"
                     >
-                        <Link :href="ShowTeamController()" data-test="sidebar-team-link">
+                        <Link
+                            :href="ShowTeamController()"
+                            data-test="sidebar-team-link"
+                        >
                             <Users />
                             <span>Team</span>
                         </Link>

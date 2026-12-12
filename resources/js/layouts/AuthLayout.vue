@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AuthLayout from '@/layouts/auth/AuthSimpleLayout.vue';
-import {Toaster} from "@/components/ui/sonner";
+import { Toaster } from '@/components/ui/sonner';
 
 const { title = '', description = '' } = defineProps<{
     title?: string;
