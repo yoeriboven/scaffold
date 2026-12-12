@@ -42,7 +42,8 @@ return [
     ],
 
     'turnstile' => [
-        'enabled' => env('CLOUDFLARE_TURSTILE_ENABLED', true),
+        /** Only an explicit `false` turns the check off. Missing or empty keeps it on. */
+        'enabled' => env('CLOUDFLARE_TURNSTILE_ENABLED') !== false,
         'secret' => env('CLOUDFLARE_TURNSTILE_SECRET_KEY', ''),
     ],
 
