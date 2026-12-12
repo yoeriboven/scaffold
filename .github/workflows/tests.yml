@@ -53,6 +53,9 @@ jobs:
       - name: Install npm
         run: npm install -g npm@$(node -p "require('./package.json').engines.npm.replace('>=', '')")
 
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps chromium --only-shell
+
       - name: Setup Application
         run: composer setup
 
