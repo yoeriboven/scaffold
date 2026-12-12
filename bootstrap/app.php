@@ -24,7 +24,8 @@ return Application::configure(basePath: dirname(__DIR__))
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));
 
-            Route::middleware('web')
+            Route::middleware(['web', 'auth', 'verified'])
+                ->prefix('app')
                 ->group(base_path('routes/app.php'));
 
             Route::group([], base_path('routes/webhooks.php'));
