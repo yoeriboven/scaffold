@@ -22,6 +22,7 @@ jobs:
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
       LOGSNAG_API_KEY: ${{ secrets.LOGSNAG_API_KEY }}
+      FORGE_DEPLOY_URL: ${{ secrets.FORGE_DEPLOY_URL }}
 
     name: Deploy
 
@@ -81,8 +82,8 @@ jobs:
           retention-days: 3
 
       - name: Deploy to server
-        if: success() && github.ref == 'refs/heads/main'
-        run: curl --fail-with-body -X POST "${{ secrets.FORGE_DEPLOY_URL }}"
+        if: success() && github.ref == 'refs/heads/main' && env.FORGE_DEPLOY_URL != ''
+        run: curl --fail-with-body -X POST "$FORGE_DEPLOY_URL"
 
       - name: Notify LogSnag
         if: always() && env.LOGSNAG_API_KEY != ''
