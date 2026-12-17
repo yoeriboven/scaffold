@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Enums\Queue;
+use App\Support\SecurityAdvisoriesCheck;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
@@ -24,7 +25,6 @@ use Spatie\Health\Checks\Checks\UsedDiskSpaceCheck;
 use Spatie\Health\Enums\Status;
 use Spatie\Health\Events\CheckEndedEvent;
 use Spatie\Health\Facades\Health;
-use Spatie\SecurityAdvisoriesHealthCheck\SecurityAdvisoriesCheck;
 
 class HealthServiceProvider extends ServiceProvider
 {
@@ -114,8 +114,9 @@ class HealthServiceProvider extends ServiceProvider
             $cacheKey = collect($event->result->meta)
                 ->flatten(1)
                 ->pluck('advisoryId')
-                ->prepend('composer-security-advisories-failed:')
                 ->join('&');
+
+            $cacheKey = 'composer-security-advisories-failed:' . $cacheKey;
 
             if (Cache::has($cacheKey)) {
                 return;
