@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6826c0b3271273195715376b96a95a0a",
+    "content-hash": "cccb3f2c84902ee552d441f57e4c4543",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -5607,16 +5607,16 @@
         },
         {
             "name": "spatie/security-advisories-health-check",
-            "version": "1.4.0",
+            "version": "1.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/security-advisories-health-check.git",
-                "reference": "3bfa4a3f3eccc998355ea3b82737ab38c8469d12"
+                "reference": "73448c65bbb98f3f6a1ccec433274361b605f47c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/security-advisories-health-check/zipball/3bfa4a3f3eccc998355ea3b82737ab38c8469d12",
-                "reference": "3bfa4a3f3eccc998355ea3b82737ab38c8469d12",
+                "url": "https://api.github.com/repos/spatie/security-advisories-health-check/zipball/73448c65bbb98f3f6a1ccec433274361b605f47c",
+                "reference": "73448c65bbb98f3f6a1ccec433274361b605f47c",
                 "shasum": ""
             },
             "require": {
@@ -5627,7 +5627,7 @@
             "require-dev": {
                 "mockery/mockery": "^1.6",
                 "nunomaduro/collision": "^8.0",
-                "pestphp/pest": "^4.0",
+                "pestphp/pest": "^4.0 || ^5.0",
                 "phpstan/extension-installer": "^1.1",
                 "phpstan/phpstan-deprecation-rules": "^1.0",
                 "phpstan/phpstan-phpunit": "^1.0",
@@ -5658,7 +5658,7 @@
                 "spatie"
             ],
             "support": {
-                "source": "https://github.com/spatie/security-advisories-health-check/tree/1.4.0"
+                "source": "https://github.com/spatie/security-advisories-health-check/tree/1.5.0"
             },
             "funding": [
                 {
@@ -5666,8 +5666,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-26T09:50:29+00:00",
-            "published-time": "2026-10-26T09:53:31+00:00"
+            "time": "2026-12-17T12:01:33+00:00",
+            "published-time": "2026-12-17T12:02:37+00:00"
         },
         {
             "name": "spatie/temporary-directory",
